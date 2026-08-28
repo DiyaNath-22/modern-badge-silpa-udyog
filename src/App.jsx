@@ -1,28 +1,73 @@
-import { useState } from "react";
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import FeatureSection from './components/FeatureSection';
-import Workflow from './components/Workflow';
-import Price from './components/Price';
-import Testimonials from './components/Testimonials';
-import Footer from './components/Footer';
+import React, { useState } from "react";
+import { useTheme } from "./context/ThemeContext";
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import TrustSection from "./components/TrustSection";
+import ProductsSection from "./components/ProductsSection";
+import ManufacturingProcess from "./components/ManufacturingProcess";
+import ServicesSection from "./components/ServicesSection";
+import WhyChooseUs from "./components/WhyChooseUs";
+import Gallery from "./components/Gallery";
+import AboutSection from "./components/AboutSection";
+import LocationSection from "./components/LocationSection";
+import ContactSection from "./components/ContactSection";
+import Footer from "./components/Footer";
+import FloatingActions from "./components/FloatingActions";
 
-function App() {
-  const [dark, setDark] = useState(false);
+export function App() {
+  const [selectedProduct, setSelectedProduct] = useState("");
+  const { isDark } = useTheme();
+
+  const handleSelectProduct = (productName) => {
+    setSelectedProduct(productName);
+  };
 
   return (
-    <div className={`${dark ? "bg-neutral-900 text-white" : "bg-white text-black"} min-h-screen transition-colors duration-300`}>
-      <Navbar onToggleTheme={() => setDark(!dark)} isDark={dark} />
-      <div className="max-w-7xl mx-auto pt-10 px-2">
-        <HeroSection />
-      </div>
-      <div className="max-w-7xl mx-auto pt-20 px-6">
-        <FeatureSection />
-        <Workflow />
-        <Price />
-        <Testimonials />
-        <Footer />
-      </div>
+    <div
+      className={`min-h-screen transition-colors duration-300 selection:bg-amber-500 selection:text-neutral-950 ${
+        isDark ? "bg-neutral-950 text-neutral-100" : "bg-stone-100 text-stone-900"
+      }`}
+    >
+      {/* Sticky Header Navigation with Theme Toggle */}
+      <Navbar />
+
+      {/* Hero Showcase */}
+      <main>
+        <HeroSection onSelectProduct={handleSelectProduct} />
+
+        {/* Business Highlights Strip */}
+        <TrustSection />
+
+        {/* Products Catalog (9 Products) */}
+        <ProductsSection onSelectProduct={handleSelectProduct} />
+
+        {/* Custom Manufacturing Workflow (6 Steps) */}
+        <ManufacturingProcess />
+
+        {/* Specialized Services / Expertise (8 Cards) */}
+        <ServicesSection />
+
+        {/* Authentic Strengths */}
+        <WhyChooseUs />
+
+        {/* Craftsmanship Portfolio / Gallery */}
+        <Gallery onSelectProduct={handleSelectProduct} />
+
+        {/* Company Background & About */}
+        <AboutSection />
+
+        {/* Physical Workshop Location & Maps */}
+        <LocationSection />
+
+        {/* Get a Quote / Enquiry Form */}
+        <ContactSection selectedProductName={selectedProduct} />
+      </main>
+
+      {/* Comprehensive Footer */}
+      <Footer onSelectProduct={handleSelectProduct} />
+
+      {/* Floating Quick Action Contacts (WhatsApp & Phone) */}
+      <FloatingActions />
     </div>
   );
 }
